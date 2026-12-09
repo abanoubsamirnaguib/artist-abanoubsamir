@@ -1,0 +1,12 @@
+frontend/node_modules
+frontend/dist
+frontend/.env.local
+frontend/.env.*.local
+
+public_html/backend/vendor
+public_html/backend/.env
+public_html/backend/.env.backup
+public_html/backend/node_modules
+public_html/backend/storage/*.key
+public_html/backend/storage/logs/*.log
+public_html/backend/bootstrap/cache/*.php

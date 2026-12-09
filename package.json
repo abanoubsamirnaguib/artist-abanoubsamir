@@ -1,0 +1,9 @@
+{
+  "name": "artist-abanoubsamir",
+  "private": true,
+  "scripts": {
+    "serve": "npm --prefix frontend run serve",
+    "build:host": "npm --prefix frontend run build:host",
+    "api": "bash public_html/backend/serve.sh"
+  }
+}
