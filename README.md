@@ -24,8 +24,8 @@ The site is http://localhost:3000. The API is http://127.0.0.1:8000 and must be 
 
 `npm run build:host` builds `frontend/` and copies that build into `public_html/`. It deletes the previous build files there and does not touch `public_html/backend`.
 
-## Upload to Hostinger
+## Update the live site
 
-Upload the **contents** of `public_html/` into the domain `public_html` (File Manager or a zip). Do not upload `frontend/` into the domain root. Do not point a static Git deploy at this whole repository: the document root would be the source tree, and the live site would not be the Vue build.
+`npm run ship` builds the Vue app into `public_html/`, then pushes that folder as the `host` branch. The domain document root tracks `host`, not `main`. `main` is the source (the `frontend/` folder). A static deploy of `main` would put the source at the domain root, so Hostinger is linked to `host`.
 
-On an update, replace the built files (`index.html`, `js`, `css`, `img`, `fonts`) and any changed files under `backend/`. Leave the server copies of `backend/.env` and `backend/vendor` in place unless you mean to replace them. A new server needs `composer install` inside `backend` and a `.env` whose `APP_URL` is `https://artist.abanoubsamir.com/backend/public`.
+On the server, pull `host`. Files the branch does not contain stay where they are: `backend/.env`, `backend/vendor`, and `node_modules`. Do not upload those from this computer. The production `.env` already on the host is the one the API uses, including `APP_URL=https://artist.abanoubsamir.com/backend/public`.

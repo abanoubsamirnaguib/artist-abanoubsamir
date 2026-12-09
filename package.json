@@ -4,6 +4,7 @@
   "scripts": {
     "serve": "npm --prefix frontend run serve",
     "build:host": "npm --prefix frontend run build:host",
+    "ship": "npm run build:host && python scripts/update-host-branch.py",
     "api": "bash public_html/backend/serve.sh"
   }
 }
