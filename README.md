@@ -26,6 +26,6 @@ The site is http://localhost:3000. The API is http://127.0.0.1:8000 and must be 
 
 ## Update the live site
 
-`npm run ship` builds the Vue app into `public_html/`, then pushes that folder as the `host` branch. The domain document root tracks `host`, not `main`. `main` is the source (the `frontend/` folder). A static deploy of `main` would put the source at the domain root, so Hostinger is linked to `host`.
+`npm run ship` builds the Vue app into `public_html/`, then pushes that folder as the `host` branch. The domain document root tracks `host`. `main` is the source tree (`frontend/` plus the mirror). A deploy of `main` would put the source at the domain root, so the live site follows `host` only.
 
-On the server, pull `host`. Files the branch does not contain stay where they are: `backend/.env`, `backend/vendor`, and `node_modules`. Do not upload those from this computer. The production `.env` already on the host is the one the API uses, including `APP_URL=https://artist.abanoubsamir.com/backend/public`.
+A push of `host` tells https://artist.abanoubsamir.com/ to fetch that branch. Files the branch does not contain stay on the server: `backend/.env`, `backend/vendor`, and `backend/node_modules`. Do not upload those from this computer. The production `.env` already on the host is the one the API uses, including `APP_URL=https://artist.abanoubsamir.com/backend/public`.
