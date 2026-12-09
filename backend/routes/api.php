@@ -21,6 +21,9 @@ use App\Http\Controllers\api\MusicController;
 use App\Models\comment;
 use App\Http\Resources\CommentResource;
 use App\Http\Controllers\api\CommentController;
+//Photos
+use App\Models\Photo;
+use App\Http\Resources\PhotoResource;
 
 
 
@@ -70,6 +73,13 @@ Route::prefix('Music')->group(function () {
     Route::get('/addLike/{track}', [MusicController::class, "addLike"]);
     Route::get('/subLike/{track}', [MusicController::class, "subLike"]);
     Route::get('/addShare/{track}', [MusicController::class, "addShare"]);
+});
+
+// Photos shown on the public gallery
+Route::get('Photos', function () {
+    return PhotoResource::collection(
+        Photo::orderBy('position')->orderBy('id')->get()
+    );
 });
 
 //comments

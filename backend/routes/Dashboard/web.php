@@ -13,6 +13,7 @@ use App\Http\Controllers\Dashboard\NewsController;
 use App\Http\Controllers\Dashboard\MusicController;
 use App\Http\Controllers\Dashboard\ContactMeController;
 use App\Http\Controllers\Dashboard\CommentController;
+use App\Http\Controllers\Dashboard\PhotoController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -77,6 +78,15 @@ Route::group(['prefix' => LaravelLocalization::setLocale(),'middleware' => [ 'lo
             Route::get('/edit/{track}', [MusicController::class, "edit"])->name('dashboard.Music.edit');
             Route::post('/update/{track}', [MusicController::class, "update"])->name('dashboard.Music.update');
             Route::delete('/delete/{track}', [MusicController::class, "destroy"])->name('dashboard.Music.destroy');   
+        });
+
+        Route::prefix('Photos')->group(function () {
+            Route::get('/', [PhotoController::class, "index"])->name('dashboard.Photos.index');
+            Route::get('/create', [PhotoController::class, "create"])->name('dashboard.Photos.create');
+            Route::post('/store', [PhotoController::class, "store"])->name('dashboard.Photos.store');
+            Route::get('/edit/{photo}', [PhotoController::class, "edit"])->name('dashboard.Photos.edit');
+            Route::post('/update/{photo}', [PhotoController::class, "update"])->name('dashboard.Photos.update');
+            Route::delete('/delete/{photo}', [PhotoController::class, "destroy"])->name('dashboard.Photos.destroy');
         });
 
         Route::prefix('comments')->group(function () {

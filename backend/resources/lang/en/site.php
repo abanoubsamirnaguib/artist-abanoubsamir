@@ -96,6 +96,8 @@ return [
     'reply' => 'Reply',
     'repliedMsg' => 'Replied Message',
     'Music' => 'Music',
+    'Photos' => 'Photos',
+    'position' => 'position',
     'comments' => 'comments',
     'id' => 'Id',
     'message' => 'message',

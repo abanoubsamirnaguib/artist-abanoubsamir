@@ -18,6 +18,7 @@ return [
             'News' => 'c,r,u,d',
             'Message' => 'c,r,u,d',
             'Music' => 'c,r,u,d',
+            'Photos' => 'c,r,u,d',
             'comments' => 'c,r,u,d',
         ],
         'admin' => []

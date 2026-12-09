@@ -97,6 +97,8 @@ return [
     'reply' => 'الرد',
     'repliedMsg' => ' الرساله الصادره',
     'Music' => 'الموسيقى',
+    'Photos' => 'الصور',
+    'position' => 'الترتيب',
     'comments' => 'التعليقات ',
     'id' => 'Id',
     'message' => 'الرسائل',

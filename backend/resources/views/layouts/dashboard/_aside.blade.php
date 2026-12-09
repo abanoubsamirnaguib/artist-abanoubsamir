@@ -38,6 +38,10 @@
             <li><a href="{{ route('dashboard.Music.index') }}"><i class="fa fa-th"></i><span>@lang('site.Music')</span></a></li>
             @endif
 
+            @if (auth()->user()->hasPermission('read_Photos'))
+            <li><a href="{{ route('dashboard.Photos.index') }}"><i class="fa fa-image"></i><span>@lang('site.Photos')</span></a></li>
+            @endif
+
             @if (auth()->user()->hasPermission('read_comments'))
             <li><a href="{{ route('dashboard.comments.index') }}"><i class="fa fa-th"></i><span>@lang('site.comments')</span></a></li>
             @endif 
