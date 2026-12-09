@@ -20,9 +20,12 @@ def git(*args, cwd):
 
 def ignore(path, names):
     path = Path(path)
+    skipped = []
     if path.name == "backend":
-        return [name for name in names if name in skip_dirs or name in skip_files]
-    return []
+        skipped.extend(name for name in names if name in skip_dirs or name in skip_files)
+    if path.name == "public" and (path.parent.name == "backend") and "storage" in names:
+        skipped.append("storage")
+    return skipped
 
 
 def main():
