@@ -21,8 +21,7 @@ if (($payload['ref'] ?? '') !== 'refs/heads/host') {
     exit;
 }
 
-$cmd = 'cd ' . escapeshellarg(__DIR__)
-    . ' && git fetch --depth 1 origin host && git checkout -f -B host origin/host && git rev-parse --short HEAD';
+$cmd = 'bash ' . escapeshellarg(__DIR__ . '/pull-host.sh');
 $out = [];
 $code = 0;
 exec($cmd . ' 2>&1', $out, $code);
